@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: cdcconsumer
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: cdc-consumer-group
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+    listener:
+      ack-mode: record
+
+  datasource:
+    url: jdbc:postgresql://localhost:5433/cdc_target_db
+    username: postgres
+    password: password
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
